@@ -1,0 +1,36 @@
+@startuml
+actor Студент
+participant "Веб-интерфейс" as UI
+participant "Сервис записи" as BookingService
+participant "База данных" as DB
+participant "Сервис уведомлений" as Notifier
+
+Студент -> UI: Выбирает слот и нажимает "Записаться"
+UI -> BookingService: POST /api/appointments (slot_id)
+activate BookingService
+
+BookingService -> DB: Проверить статус слота
+activate DB
+DB --> BookingService: Слот свободен
+deactivate DB
+
+alt Слот занят
+    BookingService --> UI: Ошибка 409 (Слот занят)
+    UI --> Студент: Показать сообщение "Слот занят"
+else Слот свободен
+    BookingService -> DB: Создать запись (book slot)
+    activate DB
+    DB --> BookingService: Запись создана (ID)
+    deactivate DB
+    
+    BookingService -> Notifier: Отправить уведомление
+    activate Notifier
+    Notifier --> BookingService: OK
+    deactivate Notifier
+    
+    BookingService --> UI: Успех (Номер записи)
+    UI --> Студент: Показать экран "Вы записаны"
+end
+
+deactivate BookingService
+@enduml
