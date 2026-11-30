@@ -21,7 +21,7 @@ class BookingService:
         slot = self._slots.get(slot_id)
         if slot is None:
             raise ValueError("Слот не найден")
-        if not slot.is_available:
+if not slot.is_available or slot.is_booked or slot.status != "free":
             raise ValueError("Слот уже занят")
 
         slot.is_available = False
