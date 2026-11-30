@@ -54,3 +54,9 @@
 
 **Контейнеры:**
 ![C4 Container](docs/architecture/c4-container.png)
+
+## 🧪 Запуск тестов
+
+Для запуска тестов выполните:
+```bash
+pytest -v
