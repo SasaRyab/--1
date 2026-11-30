@@ -1,0 +1,37 @@
+@startuml
+class Student {
+  +id: UUID
+  +fullName: String
+  +phone: String
+  +isAttached: Boolean
+}
+
+class Doctor {
+  +id: UUID
+  +name: String
+  +speciality: String
+}
+
+class Slot {
+  +id: UUID
+  +startTime: DateTime
+  +isAvailable: Boolean
+}
+
+class Appointment {
+  +id: UUID
+  +status: String
+  +createdAt: DateTime
+}
+
+class GroupSlot {
+  +id: UUID
+  +capacity: Integer
+  +bookedCount: Integer
+}
+
+Student "1" -- "*" Appointment : имеет >
+Doctor "1" -- "*" Slot : имеет >
+Slot "1" -- "0..1" Appointment : занят >
+GroupSlot "1" -- "*" Appointment : включает >
+@enduml
