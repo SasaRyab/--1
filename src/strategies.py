@@ -45,3 +45,4 @@ class NotificationService:
     def notify(self, recipient: str, message: str) -> bool:
         """Отправить уведомление через выбранную стратегию."""
         return self._strategy.send(recipient, message)
+        
