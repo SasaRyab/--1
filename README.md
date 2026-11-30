@@ -39,3 +39,9 @@
 - [MVP и матрица value/risk](docs/mvp.md)
 - [Релизный план](docs/release-plan.md)
 - [Правила команды (DoR/DoD)](docs/team-rules.md)
+
+## 🚀 Каркас прототипа (ЛР-5)
+Прототип реализован в виде статических HTML-страниц (экраны-заглушки):
+- [Экран 1: Вход](app/index.html)
+- [Экран 2: Расписание](app/schedule.html)
+- [Экран 3: Личный кабинет](app/cabinet.html)
