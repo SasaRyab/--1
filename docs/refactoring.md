@@ -7,7 +7,7 @@
 **«До» (нарушение):**
 Изначально логика записи на прием, проверка данных и отправка уведомлений находились в одном методе `book_and_notify`.
 
-```python
+python
 def book_and_notify(student, slot):
     # 1. Проверка прикрепления
     if not student.is_attached:
