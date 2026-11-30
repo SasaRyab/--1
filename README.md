@@ -45,3 +45,12 @@
 - [Экран 1: Вход](app/index.html)
 - [Экран 2: Расписание](app/schedule.html)
 - [Экран 3: Личный кабинет](app/cabinet.html)
+
+  ## 🏗️ Архитектура (ЛР-5)
+
+### C4-модели
+**Контекст:**
+![C4 Context](docs/architecture/c4-context.png)
+
+**Контейнеры:**
+![C4 Container](docs/architecture/c4-container.png)
