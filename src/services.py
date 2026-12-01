@@ -1,6 +1,6 @@
 """Сервисы для работы с записями."""
 from datetime import datetime
-from src.models import Appointment, Slot, Student
+from src.models import Appointment, Slot, Student, AppointmentStatus
 from src.strategies import NotificationService, EmailNotification
 
 
@@ -49,3 +49,18 @@ class BookingService:
             f"Вы записаны на {slot.start_time.strftime('%d.%m.%Y %H:%M')}",
         )
         return appointment
+        
+    def cancel(self, appointment_id: int) -> bool:
+        """Отменить запись."""
+        appointment = self._appointments.get(appointment_id)
+        if appointment is None:
+            raise ValueError("Запись не найдена")
+        if appointment.status != AppointmentStatus.ACTIVE:
+            raise ValueError("Запись уже отменена или завершена")
+
+        appointment.status = AppointmentStatus.CANCELLED
+        slot = self._slots.get(appointment.slot_id)
+        if slot is not None:
+            slot.is_available = True
+        return True
+
