@@ -60,3 +60,10 @@
 Для запуска тестов выполните:
 ```bash
 pytest -v
+
+## 📊 Качество кода и технический долг (ЛР-8)
+
+- [Профиль качества](docs/quality/profile.md)
+- [Классификация замечаний по ISO 25010](docs/quality/classification.md)
+- [Реестр технического долга](docs/debt/registry.md)
+- [Принятый остаточный долг](docs/debt/accepted-debt.md)
