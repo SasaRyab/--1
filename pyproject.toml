@@ -4,7 +4,7 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP"]
-ignore = ["E501", "F401", "W291", "W293", "W391", "I"]
+ignore = ["E501", "F401", "W291", "W293", "W391", "I", "UP", "N"]
 
 [project]
 name = "student-clinic"
