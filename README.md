@@ -1,3 +1,4 @@
+[![CI](https://github.com/SasaRyab/--1/actions/workflows/ci.yml/badge.svg)](https://github.com/SasaRyab/--1/actions/workflows/ci.yml)
 # Сквозной проект: ИС «Запись к врачу»
 
 Репозиторий командного проекта по дисциплине «Программная инженерия».  
