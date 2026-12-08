@@ -30,8 +30,17 @@ class GroupSlot {
   +bookedCount: Integer
 }
 
+class Notification {
+    +id: UUID
+    +type: String
+    +message: String
+    +scheduledAt: DateTime
+    +studentId: UUID
+}
+
 Student "1" -- "*" Appointment : имеет >
 Doctor "1" -- "*" Slot : имеет >
 Slot "1" -- "0..1" Appointment : занят >
 GroupSlot "1" -- "*" Appointment : включает >
+Student "1" -- "*" Notification : получает >
 @enduml
