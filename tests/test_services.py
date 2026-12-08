@@ -15,7 +15,7 @@ def test_book_slot_becomes_unavailable(booking_service, sample_student):
     """После записи слот становится недоступным."""
     booking_service.book(sample_student, slot_id=101)
 
-    slot = booking_service._slots[101]
+    slot = booking_service.get_slot(101)  # Замена _slots на публичный метод
     assert slot.is_available is False
 
 
@@ -27,10 +27,15 @@ def test_book_slot_already_taken(booking_service, sample_student):
         booking_service.book(sample_student, slot_id=101)
 
 
-def test_book_slot_not_found(booking_service, sample_student):
-    """Ошибка при попытке записаться на несуществующий слот."""
-    with pytest.raises(ValueError, match="Слот не найден"):
-        booking_service.book(sample_student, slot_id=999)
+@pytest.mark.parametrize("slot_id, expected_message", [
+    (999, "Слот не найден"),
+    (None, "Слот не найден"),   # Пустой номер слота (из test-design.md)
+    ("", "Слот не найден"),     # Пустая строка как номер слота
+])
+def test_book_invalid_slot(booking_service, sample_student, slot_id, expected_message):
+    """Параметризованный тест: проверка записи на несуществующий/пустой слот."""
+    with pytest.raises(ValueError, match=expected_message):
+        booking_service.book(sample_student, slot_id)
 
 
 def test_book_unattached_student(booking_service, unattached_student):
@@ -46,7 +51,7 @@ def test_cancel_success(booking_service, sample_student):
 
     assert result is True
     assert appointment.status == "cancelled"
-    assert booking_service._slots[101].is_available is True
+    assert booking_service.get_slot(101).is_available is True  # Замена _slots
 
 
 def test_cancel_not_found(booking_service):
