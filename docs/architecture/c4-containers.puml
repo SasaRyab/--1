@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+title Контейнеры системы
+
+Person(student, "Студент")
+Container(web, "Веб-приложение", "HTML/JS", "Интерфейс для студентов")
+Container(api, "API", "FastAPI", "Бизнес-логика")
+ContainerDb(db, "База данных", "PostgreSQL", "Хранит записи")
+Container(cache, "Кэш", "Redis", "Кэширует расписание")
+
+Rel(student, web, "Использует")
+Rel(web, api, "Запросы")
+Rel(api, db, "Читает/пишет")
+Rel(api, cache, "Кэширует")
+@enduml
