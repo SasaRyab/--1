@@ -21,4 +21,5 @@ Student --> UC4
 Student --> UC5
 Registrar --> UC6
 UC7 --> Student : <<extend>>
+SSO --> UC1
 @enduml
