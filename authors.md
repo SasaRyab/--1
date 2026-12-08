@@ -1,4 +1,9 @@
-| Участник | GitHub | Роль | Вклад в ЛР-1 | Вклад в ЛР-2 (Симуляция Scrum) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Рябкова Александра** | [@SaahRyab](https://github.com/SaahRyab) | Тимлид, Разработчик, Тестировщик | Инициализация репозитория, README, `.gitignore`. Создание 28 issues (MoSCoW, Milestones) и Scrum Board. Создание PR #40 (rename protocol) и ревью PR #41. | Модератор Planning Poker для Спринта 1. Написание плана Спринта 1. Проведение обзора Спринта 2. Создание PR #42 (planning-poker-sprint-1) и PR #39 (CI). |
-| **Стихарь Анастасия** | [@anastasiiiass](https://github.com/anastasiiiass) | Системный аналитик, Разработчик, Тестировщик | Папка `docs/`, протокол планёрки (`sprint-1-planning.md`), шаблоны задач. Ревью PR #40. Создание PR #41 (update authors). | Модератор Planning Poker для Спринта 2. Написание ретроспективы Спринта 1. Создание PR #41 (update authors), PR #43 (planning-poker-sprint-2) и PR #44 (remove duplicate). Участие в ревью PR #42. |
+# Авторы проекта «Запись в студенческую поликлинику»
+
+| Участник | GitHub | Роль | Вклад в ЛР-1 и ЛР-2 | Вклад в ЛР-3 (План проекта) | Вклад в ЛР-4 (Требования) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Рябкова Александра** | [@SaahRyab](https://github.com/SaahRyab) | Тимлид, Разработчик, Тестировщик | Инициализация репозитория, README, `.gitignore`. Создание 28 issues (MoSCoW, Milestones) и Scrum Board. Создание PR #40 (rename protocol), PR #42 (planning-poker-sprint-1) и ревью PR #41, #43, #44. | Добавление MoSCoW-приоритизации в `product-backlog.md`. Исправление заголовка на Acceptance Criteria. Создание `invest-check.md`. Добавление DoR/DoD в `team-rules.md`. Обновление `release-plan.md`. Создание PR #50, #51. | Создание заявок на изменение (CR-1, CR-2). Удаление чужих файлов из `docs/changes/`. Исправление трассировки (`traceability.md`). Добавление версии, глоссария и ограничений в `SRS.md`. Создание PR #<номер PR>. |
+| **Стихарь Анастасия** | [@anastasiiiass](https://github.com/anastasiiiass) | Системный аналитик, Разработчик, Тестировщик | Формирование папки `docs/`, протокол планёрки (`sprint-1-planning.md`), шаблоны задач. Ревью PR #40. Создание PR #41 (update authors), PR #43 (planning-poker-sprint-2), PR #44 (remove duplicate). | Проведение перекрёстного ревью требований. Создание протокола `cross-review-protocol.md`. Проверка историй по INVEST (ревью). Создание PR #55. | Проведение перекрёстного ревью требований (написание протокола). Проверка INVEST в трекере. Создание PR #<номер PR>. |
+
+## Командная работа
+Все изменения вливаются в `main` только через Pull Requests после ревью второго участника и прохождения CI (GitHub Actions). На данный момент в репозитории **17+ закрытых Pull Requests**, авторы которых чередуются.
