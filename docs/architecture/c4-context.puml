@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+title Система записи к врачу - Контекст
+
+Person(student, "Студент", "Записывается на приём")
+Person(registrar, "Регистратор", "Управляет записями")
+System(app, "ИС Запись к врачу", "Позволяет записываться онлайн")
+System_Ext(sso, "Система SSO", "Авторизация университета")
+
+Rel(student, app, "Использует")
+Rel(registrar, app, "Использует")
+Rel(app, sso, "Авторизует через")
+@enduml
