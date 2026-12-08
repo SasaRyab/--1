@@ -13,6 +13,10 @@ class BookingService:
         self._next_id = 1
         self._notifier = NotificationService(EmailNotification())
 
+    def get_slot(self, slot_id: int) -> Slot | None:
+        """Публичный метод для получения слота по ID (используется в тестах)."""
+        return self._slots.get(slot_id)
+
     def _validate(self, student: Student, slot_id: int) -> Slot:
         """Проверяет возможность записи и возвращает слот."""
         if not student.is_attached:
